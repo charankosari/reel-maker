@@ -1,0 +1,325 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anek;font-weight:800;src:url(fonts/node_modules/@fontsource/anek-telugu/files/anek-telugu-telugu-800-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+@font-face{font-family:Anek;font-weight:800;src:url(fonts/node_modules/@fontsource/anek-telugu/files/anek-telugu-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Brico;font-weight:200 800;src:url(fonts/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2) format('woff2')}
+:root{--y:#FFD23F;--g:#245c43;--gl:#cfe3d2;--ink:#16181d;--red:#ff3b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Anek,Brico,sans-serif;font-weight:800;color:#fff}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 45%}
+#vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 58%,rgba(0,0,0,.7) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.ov{position:absolute;display:none;will-change:transform,opacity}
+.t{ -webkit-text-stroke:16px #0d0d0d;paint-order:stroke fill;text-shadow:0 10px 30px rgba(0,0,0,.55);line-height:1.32;text-align:center}
+.y{color:var(--y)} .r{color:var(--red)}
+.top{left:60px;right:60px;top:270px;font-size:96px}
+.mid{left:40px;right:40px;top:760px;font-size:150px}
+
+/* hook */
+#hook{left:50px;right:50px;top:600px;text-align:center}
+#hook .s{font-size:92px;display:block}
+#hook .b{font-size:178px;display:block;margin-top:-6px;letter-spacing:-1px}
+#stopped{left:0;right:0;top:820px;text-align:center}
+#stopped span{display:inline-block;font-size:150px;color:#fff;background:var(--red);padding:18px 54px 4px;border-radius:26px;transform:rotate(-5deg);box-shadow:0 18px 60px rgba(0,0,0,.6);-webkit-text-stroke:0}
+
+/* people grid */
+#grid{left:150px;top:420px;width:780px;padding:44px 40px 40px;border-radius:44px;background:rgba(12,14,18,.78);backdrop-filter:blur(6px)}
+#grid .hd{font-family:Brico;font-size:150px;font-weight:800;text-align:center;line-height:1;letter-spacing:-4px}
+#grid .hd small{font-family:Anek;font-size:56px;letter-spacing:0;color:#d9d9d9;margin-left:16px}
+#grid .cells{display:grid;grid-template-columns:repeat(10,44px);justify-content:center;gap:10px 22px;margin-top:30px}
+#grid svg{width:100%;height:auto;display:block}
+#g98{left:60px;right:60px;top:1380px;font-size:84px}
+
+/* doubt */
+#bub1,#bub2{transform-origin:0 100%}
+.bub{background:#fff;color:var(--ink);font-size:70px;line-height:1.25;padding:30px 44px 18px;border-radius:44px 44px 44px 10px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#bub1{left:80px;top:640px;max-width:860px}
+#bub2{left:200px;top:900px;max-width:760px}
+#bub2 .bub{background:var(--y)}
+
+/* discount */
+#tag{left:0;right:0;top:640px;text-align:center}
+#tag .card{display:inline-block;position:relative;background:var(--red);color:#fff;font-family:Brico;font-size:220px;line-height:1;letter-spacing:-8px;padding:60px 80px 50px;border-radius:40px;transform:rotate(-6deg);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#tag .card small{display:block;font-size:64px;letter-spacing:0;margin-top:8px;opacity:.9}
+#tag .slash{position:absolute;left:-40px;top:50%;height:22px;background:#fff;border:6px solid #0d0d0d;border-radius:12px;transform:rotate(-18deg);transform-origin:0 50%}
+#notenough{left:60px;right:60px;top:1240px;font-size:130px}
+
+/* shop chips */
+.chip{left:110px;display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.96);color:var(--ink);font-size:76px;padding:22px 46px 8px 26px;border-radius:999px;box-shadow:0 16px 50px rgba(0,0,0,.45);transform-origin:0 50%}
+.chip i{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--g);margin-top:-14px}
+#chip1{top:760px}#chip2{top:930px}#chip3{top:1100px}
+
+/* ui: product page */
+#page,#call{position:absolute;inset:0;display:none;font-family:Brico,Anek;font-weight:600}
+#page{background:#f6f3ee;color:var(--ink);transform-origin:50% 40%}
+#page .bar{height:250px;padding:140px 56px 0;display:flex;justify-content:space-between;align-items:center;font-size:44px;font-weight:800;background:#fff;border-bottom:2px solid #e6e0d6}
+#page .bar b{font-family:Brico;letter-spacing:-1px}
+#page .url{position:absolute;top:60px;left:56px;right:56px;height:64px;border-radius:32px;background:#efebe4;font-size:30px;font-weight:500;color:#6b665d;display:flex;align-items:center;padding-left:34px}
+#page .img{margin:40px 56px 0;height:760px;border-radius:30px;background:url(assets/saree.jpg) center 30%/cover}
+#page .nm{margin:36px 56px 0;font-size:56px;font-weight:700;letter-spacing:-1px}
+#page .pr{margin:10px 56px 0;font-size:64px;font-weight:800}
+#page .pr s{font-size:40px;color:#9a948a;font-weight:500;margin-left:16px}
+#page .rowb{display:flex;gap:24px;margin:34px 56px 0}
+#page .rowb div{flex:1;height:120px;border-radius:24px;display:grid;place-items:center;font-size:42px;font-weight:700}
+#page .add{border:3px solid var(--ink)} #page .buy{background:var(--ink);color:#fff}
+#vcb{position:absolute;right:50px;bottom:330px;display:none;align-items:center;gap:22px;background:var(--g);color:#fff;font-size:44px;font-weight:700;padding:26px 44px 26px 30px;border-radius:999px;box-shadow:0 20px 50px rgba(36,92,67,.55);transform-origin:100% 50%}
+#vcb i{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.18)}
+#ripple{position:absolute;width:160px;height:160px;border-radius:50%;border:10px solid var(--y);display:none}
+#finger{position:absolute;display:none;width:150px}
+#scrim{position:absolute;inset:0;background:rgba(10,12,14,.62);display:none}
+#webq{left:60px;right:60px;top:700px;font-size:108px}
+#who{left:0;right:0;top:930px;font-size:230px}
+#logoflash{left:0;right:0;top:640px;text-align:center}
+.lock{display:inline-flex;flex-direction:column;align-items:center;gap:26px}
+.lock .ic{width:300px;height:300px;border-radius:72px;background:#fff;display:grid;place-items:center;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.lock .ic img{width:230px}
+.lock .wm{font-family:Brico;font-size:124px;font-weight:800;letter-spacing:-5px;-webkit-text-stroke:0;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+#btnlabel{left:60px;top:1630px;font-size:88px;text-align:left}
+
+/* ui: incoming call */
+#call{background:radial-gradient(120% 80% at 50% 30%,#2f7656 0,#163829 55%,#0b1d15 100%);color:#fff;text-align:center}
+#call .tp{margin-top:300px;font-size:40px;font-weight:600;opacity:.8;letter-spacing:.5px}
+#call .rings{position:absolute;left:540px;top:830px}
+#call .rings span{position:absolute;left:0;top:0;border-radius:50%;border:4px solid rgba(207,227,210,.7)}
+#call .av{position:absolute;left:390px;top:680px;width:300px;height:300px;border-radius:50%;background:var(--gl);color:var(--g);font-size:150px;font-weight:800;display:grid;place-items:center}
+#call .who{position:absolute;left:0;right:0;top:1060px;font-size:84px;font-weight:800;letter-spacing:-2px}
+#call .sub{position:absolute;left:0;right:0;top:1170px;font-size:44px;opacity:.85}
+#call .btns{position:absolute;left:0;right:0;top:1440px;display:flex;justify-content:center;gap:300px}
+#call .btns div{width:170px;height:170px;border-radius:50%;display:grid;place-items:center}
+#call .dec{background:#e5484d} #call .acc{background:#30a46c}
+
+/* live + order */
+#live{left:60px;top:250px}
+#live span{display:inline-flex;align-items:center;gap:18px;background:var(--red);font-family:Brico;font-size:50px;font-weight:800;padding:14px 34px;border-radius:16px;letter-spacing:1px}
+#live span i{width:22px;height:22px;border-radius:50%;background:#fff}
+#shopphone{left:60px;right:60px;top:400px;font-size:96px}
+#doubtclear{left:60px;right:60px;top:280px;font-size:110px}
+#order{left:110px;right:110px;top:720px}
+#order .c{background:#fff;color:var(--ink);border-radius:44px;padding:56px 56px 50px;display:flex;gap:40px;align-items:center;box-shadow:0 30px 90px rgba(0,0,0,.55);font-family:Brico}
+#order .c i{flex:none;display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:#30a46c}
+#order .c b{display:block;font-size:68px;letter-spacing:-2px}
+#order .c em{display:block;font-style:normal;font-weight:500;font-size:40px;color:#5b5f66;margin-top:6px}
+#order .c strong{display:block;font-size:64px;margin-top:8px;letter-spacing:-1px}
+
+/* end */
+#endlogo{left:0;right:0;top:470px;text-align:center}
+#free{left:0;right:0;top:1040px;text-align:center}
+#free span{display:inline-block;background:var(--y);color:var(--ink);font-family:Brico;font-size:84px;letter-spacing:-2px;padding:24px 60px;border-radius:999px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#cta{left:120px;right:120px;top:1220px}
+#cta .c{background:#fff;color:var(--ink);border-radius:40px;padding:38px 40px;font-family:Brico;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#cta .c b{display:block;font-size:72px;letter-spacing:-2px}
+#cta .c b u{text-decoration:none;background:var(--g);color:#fff;padding:2px 22px 6px;border-radius:16px}
+#cta .c em{display:block;font-style:normal;font-size:44px;font-weight:600;color:#5b5f66;margin-top:12px}
+
+/* captions */
+#cap{position:absolute;left:50px;right:50px;top:1380px;text-align:center;font-size:84px;display:none;transform-origin:50% 50%}
+#cap span{display:inline-block;margin:0 12px}
+#cap span.on{color:var(--y);transform:scale(1.08)}
+#cap span.f{opacity:.55}
+</style></head>
+<body><div id="root">
+<img id="bg">
+<div id="vig"></div>
+
+<div id="page">
+  <div class="url">srilakshmisilks.in/sarees/maroon-silk</div>
+  <div class="bar"><b>Sri Lakshmi Silks</b><span>☰</span></div>
+  <div class="img"></div>
+  <div class="nm">Maroon pure silk saree</div>
+  <div class="pr">₹4,999<s>₹7,499</s></div>
+  <div class="rowb"><div class="add">Add to cart</div><div class="buy">Buy now</div></div>
+  <div id="vcb"><i><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10.5 21 7v10l-6-3.5"/></svg></i>Video call the seller</div>
+  <div id="ripple"></div>
+  <svg id="finger" viewBox="0 0 100 120"><path d="M38 8c6 0 10 4 10 10v34l20-4c9-1 15 5 14 14l-4 30c-1 10-9 18-19 18H45c-7 0-13-3-17-9L12 78c-3-5 0-11 6-12 4-1 8 1 10 4l0 0V18c0-6 4-10 10-10z" fill="#fff" stroke="#16181d" stroke-width="5" stroke-linejoin="round"/></svg>
+</div>
+
+<div id="call">
+  <div class="tp">TalkToSeller · Video call</div>
+  <div class="rings"><span></span><span></span><span></span></div>
+  <div class="av">P</div>
+  <div class="who">Priya</div>
+  <div class="sub">Website customer · Maroon silk saree</div>
+  <div class="btns">
+    <div class="dec"><svg width="80" height="80" viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-3.2 0-6.2.9-8.7 2.6-.7.5-1 1.4-.6 2.2l1 1.9c.4.7 1.2 1 2 .8l2.6-.9c.7-.2 1.1-.9 1.1-1.6v-1.4c1-.3 2-.4 2.6-.4s1.6.1 2.6.4V14c0 .7.4 1.4 1.1 1.6l2.6.9c.8.3 1.6-.1 2-.8l1-1.9c.4-.8.1-1.7-.6-2.2C18.2 9.9 15.2 9 12 9z"/></svg></div>
+    <div class="acc"><svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10.5 21 7v10l-6-3.5"/></svg></div>
+  </div>
+</div>
+<div id="scrim"></div>
+
+<div id="hook" class="ov t"><span class="s">మీ షాప్ లో ఈ మెషిన్</span><span class="b"><span class="y">ఆగకుండా</span> తిరగాలా?</span></div>
+<div id="online" class="ov t mid" style="top:700px;font-size:140px">కానీ <span class="y">ఆన్లైన్</span> లో…</div>
+<div id="stopped" class="ov t"><span>ఆగిపోతోంది</span></div>
+
+<div id="grid" class="ov"><div class="hd"><span id="gnum">100</span><small id="glab">మంది వస్తారు</small></div><div class="cells" id="cells"></div></div>
+<div id="g98" class="ov t"><span class="r">98 మంది</span> కొనకుండానే వెళ్ళిపోతారు</div>
+
+<div id="doubt" class="ov t top">ఒక్క <span class="y">సందేహం…</span></div>
+<div id="bub1" class="ov"><div class="bub">ఇది నాకు సెట్ అవుతుందా?</div></div>
+<div id="bub2" class="ov"><div class="bub">క్వాలిటీ ఎలా ఉంటుంది?</div></div>
+
+<div id="tag" class="ov"><div class="card">50% OFF<small>SALE</small><div class="slash" id="slash"></div></div></div>
+<div id="notenough" class="ov t">సరిపోదు</div>
+
+<div id="shophead" class="ov t top">షాప్ లో అయితే…</div>
+<div id="chip1" class="ov chip"><i><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>చూపిస్తాడు</div>
+<div id="chip2" class="ov chip"><i><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>ఎక్స్ప్లెయిన్ చేస్తాడు</div>
+<div id="chip3" class="ov chip"><i><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>కన్విన్స్ చేస్తాడు</div>
+
+<div id="webq" class="ov t">కానీ మీ వెబ్సైట్ లో…</div>
+<div id="who" class="ov t"><span class="y">ఎవరు?</span></div>
+<div id="logoflash" class="ov"><div class="lock"><div class="ic"><img src="assets/logo-mark.svg"></div><div class="wm">TalkToSeller</div></div></div>
+<div id="btnlabel" class="ov t">ఒక్క <span class="y">బటన్</span> తో ↗</div>
+
+<div id="live" class="ov"><span><i></i>LIVE <em id="ltime" style="font-style:normal">00:42</em></span></div>
+<div id="shopphone" class="ov t">షాప్ ఇప్పుడు <span class="y">ఫోన్ లో</span></div>
+<div id="doubtclear" class="ov t">డౌట్ క్లియర్… <span class="y">సేల్ క్లోజ్!</span></div>
+<div id="order" class="ov"><div class="c"><i><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><div><b>Order placed</b><em>Maroon pure silk saree</em><strong>₹4,999</strong></div></div></div>
+
+<div id="endlogo" class="ov"><div class="lock"><div class="ic"><img src="assets/logo-mark.svg"></div><div class="wm">TalkToSeller</div></div></div>
+<div id="free" class="ov"><span>First 7 days FREE</span></div>
+<div id="cta" class="ov"><div class="c"><b>Comment <u>LINK</u></b><em>or tap the link in bio</em></div></div>
+
+<div id="cap" class="t"></div>
+<div id="flash"></div>
+</div>
+<script>
+let TL = null, cur = {src: null};
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eOut = x => 1 - Math.pow(1 - x, 3);
+const eBack = x => { const c = 1.9; x = x - 1; return 1 + (c + 1) * x * x * x + c * x * x; };
+const PERSON = c => `<svg viewBox="0 0 20 30"><circle cx="10" cy="7" r="5.5" fill="${c}"/><path d="M1 30v-8c0-5 4-8.5 9-8.5s9 3.5 9 8.5v8z" fill="${c}"/></svg>`;
+const KEEP = [44, 57];
+let ORDER = [];
+(function () {
+  let h = ''; for (let i = 0; i < 100; i++) h += `<div data-i="${i}">${PERSON('#fff')}</div>`; $('cells').innerHTML = h;
+  let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  ORDER = [...Array(100).keys()].filter(i => !KEEP.includes(i)).map(i => [rnd(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+})();
+
+function anim(el, o, t) {
+  const p = cl((t - o.t0) / 0.28), q = cl((t - o.t0) / 0.18);
+  let tr = '', op = 1;
+  if (o.anim === 'pop') { tr = `scale(${0.55 + 0.45 * eBack(p)})`; op = cl(q * 1.4); }
+  else if (o.anim === 'slide') { tr = `translateY(${(1 - eOut(p)) * 60}px)`; op = q; }
+  else if (o.anim === 'stamp') { const s = cl((t - o.t0) / 0.16); tr = `scale(${1.9 - 0.9 * eOut(s)}) rotate(${(1 - s) * -6}deg)`; op = cl(s * 2); }
+  else if (o.anim === 'bubble') { tr = `scale(${0.3 + 0.7 * eBack(p)})`; op = q; }
+  el.style.transform = tr; el.style.opacity = op;
+}
+
+async function setBg(src) {
+  const img = $('bg');
+  if (cur.src === src) return;
+  cur.src = src; img.src = src; try { await img.decode(); } catch (e) {}
+}
+
+async function render(t) {
+  const S = TL.shots.find(s => t >= s.t0 && t < s.t1) || TL.shots[TL.shots.length - 1];
+  const lt = t - S.t0, sd = S.t1 - S.t0;
+  const bg = $('bg'), page = $('page'), call = $('call');
+  // ---- background ----
+  page.style.display = call.style.display = 'none';
+  bg.style.display = 'block'; $('vig').style.display = 'block';
+  if (S.src === 'ui') {
+    bg.style.display = 'none'; $('vig').style.display = 'none';
+    if (S.ui === 'page') { page.style.display = 'block'; page.style.transform = `scale(${1 + 0.05 * lt / sd})`; }
+    else call.style.display = 'block';
+  } else {
+    const n = S.n || 1, idx = Math.min(n, Math.floor(lt * TL.fps) + 1);
+    await setBg(`frames/${S.id}/${String(idx).padStart(5, '0')}.jpg`);
+    const kick = 1 + 0.07 * (1 - eOut(cl(lt / 0.3)));               // cut punch
+    let sc = kick, f = '';
+    if (S.punch) sc *= 1 + 0.08 * lt / sd;
+    if (S.freeze) { sc = 1.02 + 0.10 * eOut(cl(lt / sd)); f = `grayscale(1) contrast(1.15) brightness(.8)`; }
+    if (S.blur) f = 'blur(16px) brightness(.55) saturate(.7)';
+    if (!S.freeze && !S.blur && S.src !== 'rupee') f = 'saturate(1.08) contrast(1.04)';
+    if (S.src === 'rupee') f = 'saturate(1.12) contrast(1.08)';
+    bg.style.transform = `scale(${sc})`; bg.style.filter = f;
+  }
+  // flash on freeze + ending loop
+  const fr = TL.shots.find(s => s.id === 'S2');
+  $('flash').style.opacity = Math.max(0, 0.85 * (1 - (t - fr.t0) / 0.18) * (t >= fr.t0 ? 1 : 0));
+
+  // ---- overlays ----
+  for (const o of TL.ov) {
+    const el = $(o.el); const on = t >= o.t0 && t < o.t1;
+    el.style.display = on ? 'block' : 'none';
+    if (!on) continue;
+    anim(el, o, t);
+    if (o.el === 'grid') {
+      const fa = o.fade_at, k = cl((t - fa) / 0.9);
+      const gone = Math.round(98 * eOut(k));
+      const cells = $('cells').children;
+      for (let i = 0; i < 100; i++) cells[i].style.opacity = 1;
+      for (let j = 0; j < gone; j++) cells[ORDER[j]].style.opacity = 0.16;
+      for (const i of KEEP) { cells[i].innerHTML = PERSON(t >= fa ? '#FFD23F' : '#fff'); cells[i].style.transform = `scale(${1 + 0.35 * eOut(k)})`; }
+      $('gnum').textContent = 100 - gone; $('gnum').style.color = t >= fa ? '#FFD23F' : '#fff';
+      $('glab').textContent = t >= fa + 0.6 ? 'మంది కొంటారు' : 'మంది వస్తారు';
+    }
+    if (o.el === 'tag') {
+      const k = cl((t - o.slash_at) / 0.16);
+      $('slash').style.width = (k * 760) + 'px'; $('slash').style.display = k > 0 ? 'block' : 'none';
+      el.style.filter = t > o.slash_at + 0.1 ? 'grayscale(.7) brightness(.8)' : 'none';
+    }
+    if (o.el === 'live') { const s = 42 + Math.floor(t - o.t0); $('ltime').textContent = `00:${String(s).padStart(2, '0')}`; }
+  }
+  // scrim over page during L7 question + logo flash
+  const wq = TL.ov.find(o => o.el === 'webq'), lf = TL.ov.find(o => o.el === 'logoflash');
+  $('scrim').style.display = (t >= wq.t0 && t < lf.t1) ? 'block' : 'none';
+  $('scrim').style.opacity = t >= lf.t0 ? 0.75 : cl((t - wq.t0) / 0.3) * 0.9;
+  // floating call button + tap
+  const vcb = $('vcb'), rp = $('ripple'), fg = $('finger');
+  if (S.ui === 'page' && t >= TL.ui.btn_show) {
+    const k = cl((t - TL.ui.btn_show) / 0.35);
+    const pulse = t >= TL.ui.tap ? 1 - 0.08 * Math.sin(cl((t - TL.ui.tap) / 0.25) * Math.PI) : 1;
+    vcb.style.display = 'flex'; vcb.style.transform = `scale(${(0.5 + 0.5 * eBack(k)) * pulse})`; vcb.style.opacity = cl(k * 2);
+    const ft = TL.ui.tap - 0.45, fk = cl((t - ft) / 0.45);
+    fg.style.display = t >= ft ? 'block' : 'none';
+    fg.style.left = (643 + 120 * (1 - eOut(fk))) + 'px'; fg.style.top = (1514 + 260 * (1 - eOut(fk))) + 'px';
+    const rk = cl((t - TL.ui.tap) / 0.6);
+    rp.style.display = t >= TL.ui.tap && rk < 1 ? 'block' : 'none';
+    const rs = 0.4 + 2.2 * eOut(rk); rp.style.left = (700 - 80) + 'px'; rp.style.top = (1526 - 80) + 'px';
+    rp.style.transform = `scale(${rs})`; rp.style.opacity = 1 - rk;
+  } else { vcb.style.display = 'none'; rp.style.display = 'none'; fg.style.display = 'none'; }
+  // incoming call rings
+  if (S.ui === 'call') {
+    [...document.querySelectorAll('#call .rings span')].forEach((r, i) => {
+      const k = ((lt + i * 0.4) % 1.2) / 1.2, d = 320 + 460 * k;
+      r.style.width = r.style.height = d + 'px'; r.style.left = r.style.top = (-d / 2) + 'px'; r.style.opacity = 1 - k;
+    });
+    const a = document.querySelector('#call .acc'); a.style.transform = `scale(${1 + 0.08 * Math.sin(lt * 9)})`;
+    const av = document.querySelector('#call .av'); av.style.transform = `scale(${0.85 + 0.15 * eBack(cl(lt / 0.3))})`;
+  }
+
+  // ---- captions ----
+  const cap = $('cap');
+  const hidden = TL.cap_hide.some(([a, b]) => t >= a && t < b);
+  let c = null;
+  for (let i = 0; i < TL.caps.length; i++) {
+    const nx = TL.caps[i + 1];
+    const end = Math.min(nx ? nx.s : 1e9, TL.caps[i].e + 0.35);
+    if (t >= TL.caps[i].s - 0.04 && t < end) { c = TL.caps[i]; break; }
+  }
+  if (!c || hidden) cap.style.display = 'none';
+  else {
+    cap.style.display = 'block';
+    let h = '';
+    for (const w of c.w) {
+      const on = t >= w[1] - 0.04 && t < w[2] + 0.06, past = t >= w[2] + 0.06;
+      h += `<span class="${on ? 'on' : past ? '' : 'f'}">${w[0]}</span>`;
+    }
+    cap.innerHTML = h;
+    const k = cl((t - c.s + 0.04) / 0.12);
+    cap.style.transform = `scale(${0.88 + 0.12 * eOut(k)})`;
+    // move captions up when a bottom card occupies the space
+    const busy = TL.ov.some(o => ['cta', 'g98', 'notenough', 'btnlabel', 'doubtclear', 'who', 'doubt', 'shophead'].includes(o.el) && t >= o.t0 && t < o.t1);
+    if (busy) cap.style.display = 'none';
+  }
+  return true;
+}
+window.render = render;
+window.setTL = x => { TL = x; };
+</script>
+</body></html>

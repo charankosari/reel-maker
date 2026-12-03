@@ -1,0 +1,13 @@
+node_modules/
+fonts/
+frames/
+seg/
+check/
+stock/
+music/
+*.mp4
+*.wav
+*.m4a
+*.mp3
+.env
+__pycache__/
