@@ -148,6 +148,28 @@ Each of these reached the user once. Check every still for all of them.
 7. **Two big texts at once.** The "online" line and the "stopped" stamp overlapped. When a new big text
    appears, end the previous one at that moment.
 8. **First frame without text.** The hook text overlay starts at t0 = −0.4 so frame 0 shows it fully.
+9. **Wrong people for the audience.** A Western actress with American voices in a reel for Indian businesses
+   scored 0.5/10. Match faces, places, names, accents and the business to the audience (Indian shop, Indian
+   names, Indian-accented voices — ElevenLabs v3 takes an `[Indian English accent]` tag).
+10. **Fake lip-sync.** Never put generated speech over a stock actor whose mouth is moving. Show hands at work,
+   POV shots, backs of heads, listeners — anything where no mouth has to match the voice.
+11. **Too slow.** A 30-second phone call on one actress was boring. Cut every 1–3 s, punch in on each cut,
+   keep the whole reel ≤ 35 s, put the twist in the last quarter.
+12. **Cheap-looking text boxes.** White label boxes on everything read as amateur. Use big kinetic type
+   (Geist/Bricolage 800–850, 100–150 px, tight tracking, soft shadow), one gradient/yellow accent word, words
+   popping in as spoken, and no boxes except one CTA pill.
+13. **Captions lingering into the next speaker.** End each caption group at the next line's start, not just
+   word end + 0.35 s, or the customer's words show over the shop's shot.
+14. **Hidden-but-spaced words.** Don't render upcoming words at opacity 0 (they still take space and push the
+   visible words off-centre). Only render words that have been spoken.
+
+**Voices for dialogue:** ElevenLabs `POST /v1/text-to-dialogue/with-timestamps`, `model_id: eleven_v3`,
+`inputs: [{text, voice_id}]` with audio tags ([laughs], [warm], [Indian English accent]) gives natural
+back-and-forth with laughs and "mm-hmm"s; `voice_segments` give each turn's times. The free plan has no
+commercial licence: upgrade before posting ads, or use the product's own voices.
+**Footage:** Pexels blocks automated search now. Coverr (`https://coverr.co/stock-video-footage/<topic>`,
+files at `https://cdn.coverr.co/videos/<baseFilename>/1080p.mp4`, free, no credit) works; check the last
+seconds of Coverr clips for a watermark.
 
 ## 7. Check before the full render
 
