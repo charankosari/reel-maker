@@ -25,18 +25,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #stopped span{display:inline-block;font-size:150px;color:#fff;background:var(--red);padding:18px 54px 4px;border-radius:26px;transform:rotate(-5deg);box-shadow:0 18px 60px rgba(0,0,0,.6);-webkit-text-stroke:0}
 
 /* people grid */
-#grid{left:150px;top:420px;width:780px;padding:44px 40px 40px;border-radius:44px;background:rgba(12,14,18,.78);backdrop-filter:blur(6px)}
+#grid{left:150px;top:380px;width:780px;padding:44px 40px 40px;border-radius:44px;background:rgba(12,14,18,.78);backdrop-filter:blur(6px)}
 #grid .hd{font-family:Brico;font-size:150px;font-weight:800;text-align:center;line-height:1;letter-spacing:-4px}
 #grid .hd small{font-family:Anek;font-size:56px;letter-spacing:0;color:#d9d9d9;margin-left:16px}
-#grid .cells{display:grid;grid-template-columns:repeat(10,44px);justify-content:center;gap:10px 22px;margin-top:30px}
+#grid .cells{display:grid;grid-template-columns:repeat(10,40px);justify-content:center;gap:8px 26px;margin-top:26px}
 #grid svg{width:100%;height:auto;display:block}
-#g98{left:60px;right:60px;top:1380px;font-size:84px}
+#g98{left:60px;right:60px;top:1400px;font-size:84px}
 
 /* doubt */
-#bub1,#bub2{transform-origin:0 100%}
-.bub{background:#fff;color:var(--ink);font-size:70px;line-height:1.25;padding:30px 44px 18px;border-radius:44px 44px 44px 10px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-#bub1{left:80px;top:640px;max-width:860px}
-#bub2{left:200px;top:900px;max-width:760px}
+#bub1{transform-origin:0 100%}
+.bub{display:inline-block;white-space:nowrap;background:#fff;color:var(--ink);font-size:66px;line-height:1.25;padding:30px 44px 18px;border-radius:44px 44px 44px 10px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#bub1{left:70px;top:640px}
+#bub2{right:70px;top:860px;transform-origin:100% 100%}
+#bub2 .bub{border-radius:44px 44px 10px 44px}
 #bub2 .bub{background:var(--y)}
 
 /* discount */
@@ -49,7 +50,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 /* shop chips */
 .chip{left:110px;display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.96);color:var(--ink);font-size:76px;padding:22px 46px 8px 26px;border-radius:999px;box-shadow:0 16px 50px rgba(0,0,0,.45);transform-origin:0 50%}
 .chip i{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--g);margin-top:-14px}
-#chip1{top:760px}#chip2{top:930px}#chip3{top:1100px}
+#chip1{top:700px}#chip2{top:880px}#chip3{top:1060px}
 
 /* ui: product page */
 #page,#call{position:absolute;inset:0;display:none;font-family:Brico,Anek;font-weight:600}
@@ -163,9 +164,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 <div id="notenough" class="ov t">సరిపోదు</div>
 
 <div id="shophead" class="ov t top">షాప్ లో అయితే…</div>
-<div id="chip1" class="ov chip"><i><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>చూపిస్తాడు</div>
-<div id="chip2" class="ov chip"><i><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>ఎక్స్ప్లెయిన్ చేస్తాడు</div>
-<div id="chip3" class="ov chip"><i><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>కన్విన్స్ చేస్తాడు</div>
+<div id="chip1" class="ov chip" data-d="flex"><i><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>చూపిస్తాడు</div>
+<div id="chip2" class="ov chip" data-d="flex"><i><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>ఎక్స్ప్లెయిన్ చేస్తాడు</div>
+<div id="chip3" class="ov chip" data-d="flex"><i><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>కన్విన్స్ చేస్తాడు</div>
 
 <div id="webq" class="ov t">కానీ మీ వెబ్సైట్ లో…</div>
 <div id="who" class="ov t"><span class="y">ఎవరు?</span></div>
@@ -192,6 +193,7 @@ const eOut = x => 1 - Math.pow(1 - x, 3);
 const eBack = x => { const c = 1.9; x = x - 1; return 1 + (c + 1) * x * x * x + c * x * x; };
 const PERSON = c => `<svg viewBox="0 0 20 30"><circle cx="10" cy="7" r="5.5" fill="${c}"/><path d="M1 30v-8c0-5 4-8.5 9-8.5s9 3.5 9 8.5v8z" fill="${c}"/></svg>`;
 const KEEP = [44, 57];
+const FOCUS = ['grid', 'bub1', 'chip1', 'order', 'endlogo'];   // overlays that blur the footage behind them
 let ORDER = [];
 (function () {
   let h = ''; for (let i = 0; i < 100; i++) h += `<div data-i="${i}">${PERSON('#fff')}</div>`; $('cells').innerHTML = h;
@@ -224,7 +226,11 @@ async function render(t) {
   bg.style.display = 'block'; $('vig').style.display = 'block';
   if (S.src === 'ui') {
     bg.style.display = 'none'; $('vig').style.display = 'none';
-    if (S.ui === 'page') { page.style.display = 'block'; page.style.transform = `scale(${1 + 0.05 * lt / sd})`; }
+    if (S.ui === 'page') {
+      page.style.display = 'block'; page.style.transform = `scale(${1 + 0.05 * lt / sd})`;
+      const pf = TL.ov.filter(o => ['webq', 'logoflash'].includes(o.el) && t >= o.t0 && t < o.t1).map(o => eOut(cl((t - o.t0) / 0.3)));
+      page.style.filter = pf.length ? `blur(${(12 * Math.max(...pf)).toFixed(1)}px)` : 'none';
+    }
     else call.style.display = 'block';
   } else {
     const n = S.n || 1, idx = Math.min(n, Math.floor(lt * TL.fps) + 1);
@@ -236,6 +242,9 @@ async function render(t) {
     if (S.blur) f = 'blur(16px) brightness(.55) saturate(.7)';
     if (!S.freeze && !S.blur && S.src !== 'rupee') f = 'saturate(1.08) contrast(1.04)';
     if (S.src === 'rupee') f = 'saturate(1.12) contrast(1.08)';
+    // focus: soften the footage while a text-heavy graphic is on, so the message reads first
+    const fk = Math.max(0, ...TL.ov.filter(o => FOCUS.includes(o.el) && t >= o.t0 && t < o.t1).map(o => eOut(cl((t - o.t0) / 0.3))));
+    if (fk > 0 && !S.blur && !S.freeze) f += ` blur(${(10 * fk).toFixed(1)}px) brightness(${(1 - 0.3 * fk).toFixed(2)})`;
     bg.style.transform = `scale(${sc})`; bg.style.filter = f;
   }
   // flash on freeze + ending loop
@@ -245,7 +254,7 @@ async function render(t) {
   // ---- overlays ----
   for (const o of TL.ov) {
     const el = $(o.el); const on = t >= o.t0 && t < o.t1;
-    el.style.display = on ? 'block' : 'none';
+    el.style.display = on ? (el.dataset.d || 'block') : 'none';
     if (!on) continue;
     anim(el, o, t);
     if (o.el === 'grid') {
@@ -314,7 +323,7 @@ async function render(t) {
     const k = cl((t - c.s + 0.04) / 0.12);
     cap.style.transform = `scale(${0.88 + 0.12 * eOut(k)})`;
     // move captions up when a bottom card occupies the space
-    const busy = TL.ov.some(o => ['cta', 'g98', 'notenough', 'btnlabel', 'doubtclear', 'who', 'doubt', 'shophead'].includes(o.el) && t >= o.t0 && t < o.t1);
+    const busy = TL.ov.some(o => ['cta', 'g98', 'notenough', 'btnlabel', 'doubtclear', 'who', 'doubt', 'shophead', 'grid', 'chip1', 'logoflash', 'bub1'].includes(o.el) && t >= o.t0 && t < o.t1);
     if (busy) cap.style.display = 'none';
   }
   return true;

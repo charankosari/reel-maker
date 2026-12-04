@@ -19,6 +19,13 @@ script (lines.txt) ──► voice ──► words.json (per-word times)
 
 Output: 1080×1920, 30 fps, H.264 CRF 18, AAC 192k, −14 LUFS.
 
+**Scripts and templates** live in https://github.com/charankosari/reel-maker (`scripts/`, `templates/`,
+`examples/`). If they aren't next to this file, clone that repo first:
+`git clone https://github.com/charankosari/reel-maker.git`. Paths below are relative to it.
+
+Works for any product (TalkToSeller, HeyRik, …): swap the script, footage, brand colours, logo and the
+product-UI screens in stage.html; the method stays the same.
+
 ## 0. Setup (once per machine)
 
 ```bash
@@ -62,6 +69,9 @@ The first 1–3 seconds decide the reel. Before writing anything, settle the hoo
   match what was actually said, then align.
 - **Placeholder while waiting:** `XI_KEY=... python3 scripts/tts_placeholder.py lines.txt ph.mp3 words.json`
   (ElevenLabs built-in voice, mp3 only on free plan). Tell the user it's a placeholder.
+  Voice IDs that work on the free plan via API: **Liam `TX3LPaxmHKxFdv7VOQHJ`** (default, used for the
+  first TalkToSeller reel), Adam `pNInz6obpgDQGcFmaJgB`. Model `eleven_multilingual_v2`. Library voices
+  are blocked on the free plan's API; the user can generate those on the website and send the mp3.
 - **Never cut, trim or speed the user's audio.** Play the file whole, from t=0. Shots change at the
   midpoint of the pause between lines; the audio is never edited to fit the video.
 
@@ -105,20 +115,51 @@ changes that don't touch footage.
 - Every cut gets a small punch-in (scale 1.07 → 1 over 0.3s). Hard cuts, no crossfades.
 - Turn numbers into pictures: "98 of 100 leave" → a 10×10 people grid where 98 fade out.
 - Use SVG icons (checks, phone, camera), never emoji.
+- Boxes hug their text; stacked items keep ≥40px gaps; footage behind text-heavy graphics is blurred (see section 6).
 - Product beats show the actual flow: tap the button (finger + ripple) → incoming call → live call → order placed.
 - End card: logo lockup + offer pill + one CTA card, over the hook footage.
 
-## 6. Check before the full render
+## 6. Common mistakes — never ship these
+
+Each of these reached the user once. Check every still for all of them.
+
+1. **Caption on top of a graphic.** The word captions (y≈1380) ran over the people grid. Any graphic
+   that reaches below y≈1340 must either end above the caption line or hide the captions while it's on
+   (add it to the `busy` list). Graphics and captions never share pixels.
+2. **Caption repeating what's already on screen.** Captions under speech bubbles, check-mark chips,
+   the logo lockup or a big stamp say the same words twice and float as loose fragments. Hide captions
+   for the whole time a graphic shows the spoken words (`busy` list: grid, bub1, chip1, logoflash, doubt,
+   shophead, who, notenough, btnlabel, doubtclear, g98, cta).
+3. **Lopsided boxes: text on one side, empty space on the other.** A bubble/card with a fixed or max width
+   wraps the text and leaves a blank half. Size boxes to their text: `display:inline-block;
+   white-space:nowrap` (or shorter copy). Never a wrapped line inside a wide box. Chat bubbles: the first
+   from the left, the reply from the right, each hugging its text.
+4. **Overlapping stacked items.** The check-mark chips collapsed into each other because the render loop
+   set `display:block` on a flex element, so the icon dropped above the text. Overlays that are flex
+   carry `data-d="flex"` and the loop shows them with `el.dataset.d || 'block'`. Stacked items need
+   a gap ≥ 40px between their boxes. Measure, don't guess.
+5. **Busy background fighting the message.** Shop shelves, a product page or a counting machine behind
+   a logo, chips, bubbles or the people grid makes everything feel crazy. While a text-heavy graphic is
+   on, blur the footage (≈10px) and darken it ~30% (`FOCUS` list: grid, bub1, chip1, order, endlogo), and
+   blur the HTML page behind the logo and the "website" question. The footage comes back sharp when the
+   graphic leaves.
+6. **Uneven grids/icons.** Rows of icons must be centred in their card with equal margins and must fit
+   inside it. Check the card's box with `getBoundingClientRect()` if a still looks off-centre.
+7. **Two big texts at once.** The "online" line and the "stopped" stamp overlapped. When a new big text
+   appears, end the previous one at that moment.
+8. **First frame without text.** The hook text overlay starts at t0 = −0.4 so frame 0 shows it fully.
+
+## 7. Check before the full render
 
 ```bash
 NODE_PATH=$(npm root -g) node scripts/still.js 0 3 7.6 12 16.5 19.5 24.6 28 32 36.5   # → check/still_*.jpg
 ```
-Make a contact sheet and **look at it**. Check: text on frame 0, nothing overlapping (labels vs
-captions vs cards), no text in IG zones, no brand logos, captions not duplicating on-screen text,
+Make a contact sheet and **look at it**, one still per graphic (when each graphic is fully in), and go
+through section 6 item by item. Also check: no text in IG zones, no brand logos,
 the counter/footage actually moving (if every still shows the same bg frame, `timeline.json` lost the
 `n` frame counts → rerun build.py).
 
-## 7. Sound
+## 8. Sound
 
 ```bash
 python3 scripts/mix.py voice.mp3 music/track.mp3 mix.wav
@@ -132,7 +173,7 @@ bash scripts/finish_audio.sh mix.wav mix.m4a        # → -14 LUFS, limiter
   under the voice. The user complained when SFX were too loud.
 - Edit cue functions in mix.py to add new sounds; edit `CUES` in build.py to time them.
 
-## 8. Render and deliver
+## 9. Render and deliver
 
 ```bash
 bash scripts/runall.sh mix.m4a final.mp4      # 4 parallel Chromium workers, ~2.5 min for 40s
